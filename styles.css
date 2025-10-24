@@ -1,0 +1,142 @@
+/* Untuk mendapatkan efek yang mirip, Anda perlu mengganti URL di 'url()' dengan gambar Anda sendiri. */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    /* Ganti URL gambar di bawah ini dengan gambar Anda untuk mendapatkan latar belakang yang mirip */
+    background-image: url('https://via.placeholder.com/1920x1080/c9b09a/ffffff?text=Background+Image+Goes+Here'); 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek Blur pada Latar Belakang (sesuai gambar) */
+.background-blur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Menggunakan gambar yang sama, lalu di-blur */
+    background-image: inherit; 
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px); /* Atur nilai blur sesuai keinginan */
+    z-index: 1;
+}
+
+/* Kontainer Utama Login */
+.login-container {
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.1); /* Latar belakang semi-transparan (putih) */
+    backdrop-filter: blur(5px); /* Menambahkan blur pada elemen login itu sendiri (opsional) */
+    border-radius: 10px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    min-height: 250px;
+    /* Posisikan di tengah seperti gambar */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    grid-template-areas: 
+        "logo form";
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 600px; /* Lebar keseluruhan kontainer */
+    background: transparent; /* Hilangkan latar belakang form agar fokus pada elemen */
+    padding: 0;
+}
+
+/* Penyesuaian tata letak untuk meniru gambar */
+.logo-text {
+    grid-area: logo;
+    font-size: 2.5em;
+    font-weight: 300;
+    color: white; /* Warna teks keseluruhan */
+    align-self: center;
+    justify-self: center;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5); /* Efek bayangan tipis */
+}
+
+.site {
+    color: white; /* Warna putih untuk "Site" */
+    font-weight: 200;
+}
+
+.random {
+    color: #4A90E2; /* Warna biru muda untuk "Random" */
+    font-weight: 200;
+}
+
+.login-form {
+    grid-area: form;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    align-self: center; /* Pusatkan form di area grid-nya */
+}
+
+.login-form input {
+    padding: 15px;
+    border: 1px solid #c8c8c8;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1); /* Latar belakang input transparan */
+    color: white; /* Teks input putih */
+    font-size: 16px;
+    box-shadow: none;
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.7); /* Garis luar putih transparan */
+}
+
+.login-form input::placeholder {
+    color: rgba(255, 255, 255, 0.7); /* Warna placeholder (username/password) */
+    font-weight: 300;
+}
+
+/* Mengubah tampilan saat input difokuskan */
+.login-form input:focus {
+    border-color: #4A90E2;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.login-button {
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: white; /* Warna putih */
+    color: #555; /* Warna teks abu-abu */
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background-color: #f0f0f0;
+}
+
+/* Responsif (opsional, agar tampilan bagus di HP) */
+@media (max-width: 768px) {
+    .login-container {
+        grid-template-areas: 
+            "logo"
+            "form";
+        grid-template-columns: 1fr;
+        width: 80%;
+        padding: 20px;
+    }
+}
